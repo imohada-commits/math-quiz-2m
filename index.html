@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة اختبارات الرياضيات | الصف الثاني المتوسط</title>
+  <meta name="description" content="تطبيق ويب تفاعلي في الرياضيات للصف الثاني المتوسط بنظام الفصول والدروس (5 فصول • 34 درساً • 408 أسئلة) مع تصحيح فوري وشرح للحل واختبارات شاملة." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2942'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23a7f3d0' font-family='serif' font-weight='bold' font-size='36'%3E%E2%84%9A%3C/text%3E%3C/svg%3E" />
+
+  <!-- Modern Arabic Typography: IBM Plex Sans Arabic & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Modular Static Assets (Zero Backend Dependencies) -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="app-topbar">
+    <div class="app-topbar-inner">
+      <button id="brand-home-btn" type="button" class="brand-btn" aria-label="العودة إلى الشاشة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">ℚ</span>
+        <div>
+          <p class="brand-title">منصة الرياضيات التفاعلية</p>
+          <p class="brand-subtitle">الصف الثاني المتوسط — المنهج التفاعلي</p>
+        </div>
+      </button>
+      <div class="topbar-right">
+        <button id="topbar-leaderboard-btn" type="button" class="topbar-lb-btn" aria-label="فتح داش بورد الأقوى">
+          <span aria-hidden="true">🏆</span>
+          <span>لوحة الشرف</span>
+        </button>
+        <div id="topbar-student-pill" class="topbar-student-pill">
+          <span id="topbar-student-name"></span>
+          <button id="topbar-edit-name-btn" type="button">تغيير</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="card">
+
+      <!-- ==================== 1. HOME SCREEN (CHAPTERS + FINAL EXAM) ==================== -->
+      <section id="home-screen" class="screen active" aria-labelledby="home-title">
+        <div class="hero-banner">
+          <div class="hero-kicker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span>نظام الفصول والدروس التفاعلي • الصف الثاني المتوسط</span>
+          </div>
+          <h1 id="home-title" class="page-title">اختر الفصل الدراسي لبدء التدريب والاختبار</h1>
+          <p class="page-desc">
+            تدرب على كل درس بشكل مستقل مع تصحيح فوري وشرح مفصل للحل، ثم اختبر إتقانك الشامل عبر اختبار الفصل العشوائي أو تحدّي الاختبار الشامل النهائي.
+          </p>
+        </div>
+
+        <form id="home-name-form" class="student-bar" novalidate>
+          <div class="student-bar-row">
+            <label for="student-name-input">اسم الطالب / الطالبة:</label>
+            <div class="student-bar-controls">
+              <input
+                id="student-name-input"
+                type="text"
+                class="text-input"
+                placeholder="أدخل اسمك مرة واحدة وسيُحفظ لجميع الدروس..."
+                autocomplete="name"
+                maxlength="60"
+              />
+              <button id="save-name-btn" type="submit" class="btn btn-primary">حفظ الاسم</button>
+            </div>
+          </div>
+          <p id="home-name-status" class="input-error" style="color: var(--emerald-700);" aria-live="polite"></p>
+        </form>
+
+        <div class="section-body">
+          <!-- Featured Final Comprehensive Exam Card (Chapters 1 to 5) -->
+          <article id="final-exam-card" class="final-exam-card" aria-labelledby="final-exam-title">
+            <div class="final-exam-main">
+              <div class="final-exam-top-row">
+                <span class="final-exam-kicker">🏆 تحدي تحديد المستوى الشامل • 25 سؤالاً (5 من كل فصل)</span>
+                <span id="final-exam-best-badge" class="final-exam-best-badge"></span>
+              </div>
+              <h2 id="final-exam-title" class="final-exam-title">الاختبار الشامل النهائي (الفصول 1 إلى 5)</h2>
+              <p class="final-exam-desc">
+                اختبار تنافسي متوازن يسحب 25 سؤالاً عشوائياً من جميع الفصول الخمسة مع عداد للوقت، تحديد مستواك (أسطورة الرياضيات / عبقري / متميز / مجتهد)، وتحليل دقيق لأدائك في كل فصل.
+              </p>
+              <div class="final-exam-actions">
+                <button id="start-final-exam-btn" type="button" class="btn btn-gold">
+                  <span>ابدأ الاختبار الشامل النهائي</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                  </svg>
+                </button>
+                <button id="open-global-leaderboard-btn" type="button" class="btn btn-outline-light">
+                  <span aria-hidden="true">🏆</span>
+                  <span>داش بورد الأقوى (التصنيف العام)</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <div class="section-heading-row">
+            <h2 class="section-heading">الفصول الدراسية</h2>
+            <span id="home-overall-progress" class="home-overall-progress is-empty">5 فصول مفعّلة • 34 درساً تفاعلياً</span>
+          </div>
+
+          <div class="chapters-grid">
+            <!-- Chapter 1: Active -->
+            <article id="chapter-1-card" class="chapter-card active-chapter" tabindex="0" role="button" aria-label="الدخول إلى الفصل الأول: الجبر - الأعداد النسبية">
+              <div>
+                <div class="chapter-top">
+                  <span class="chapter-num-badge">الفصل الأول</span>
+                  <span id="chapter-1-status" class="status-pill available">متاح الآن</span>
+                </div>
+                <h3 class="chapter-title">الجبر: الأعداد النسبية</h3>
+                <p class="chapter-desc">
+                  الأعداد النسبية وعملياتها الأربع، البحث عن نمط، القوى والأسس، والصيغة العلمية، مع اختبار شامل للفصل.
+                </p>
+                <div class="chapter-progress-wrap">
+                  <div class="chapter-progress-track" aria-hidden="true">
+                    <div id="chapter-1-progress-fill" class="chapter-progress-fill"></div>
+                  </div>
+                  <span id="chapter-1-exam-badge" class="chapter-exam-badge"></span>
+                </div>
+              </div>
+              <div class="chapter-footer">
+                <span class="chapter-meta-count" id="chapter-1-progress-label">9 دروس • 108 أسئلة</span>
+                <span>الدخول للفصل ←</span>
+              </div>
+            </article>
+
+            <!-- Chapter 2: Active -->
+            <article id="chapter-2-card" class="chapter-card active-chapter" tabindex="0" role="button" aria-label="الدخول إلى الفصل الثاني: الأعداد الحقيقية ونظرية فيثاغورس">
+              <div>
+                <div class="chapter-top">
+                  <span class="chapter-num-badge">الفصل الثاني</span>
+                  <span id="chapter-2-status" class="status-pill available">متاح الآن</span>
+                </div>
+                <h3 class="chapter-title">الأعداد الحقيقية ونظرية فيثاغورس</h3>
+                <p class="chapter-desc">
+                  الجذور التربيعية، تقدير الجذور، نظرية فيثاغورس، وتطبيقاتها، مع اختبار شامل للفصل.
+                </p>
+                <div class="chapter-progress-wrap">
+                  <div class="chapter-progress-track" aria-hidden="true">
+                    <div id="chapter-2-progress-fill" class="chapter-progress-fill"></div>
+                  </div>
+                  <span id="chapter-2-exam-badge" class="chapter-exam-badge"></span>
+                </div>
+              </div>
+              <div class="chapter-footer">
+                <span class="chapter-meta-count" id="chapter-2-progress-label">6 دروس • 72 سؤالاً</span>
+                <span>الدخول للفصل ←</span>
+              </div>
+            </article>
+
+            <!-- Chapter 3: Active -->
+            <article id="chapter-3-card" class="chapter-card active-chapter" tabindex="0" role="button" aria-label="الدخول إلى الفصل الثالث: التناسب والتشابه">
+              <div>
+                <div class="chapter-top">
+                  <span class="chapter-num-badge">الفصل الثالث</span>
+                  <span id="chapter-3-status" class="status-pill available">متاح الآن</span>
+                </div>
+                <h3 class="chapter-title">التناسب والتشابه</h3>
+                <p class="chapter-desc">
+                  العلاقات المتناسبة، معدل التغير، حل التناسبات، تشابه المضلعات، ومقياس الرسم، مع اختبار شامل للفصل.
+                </p>
+                <div class="chapter-progress-wrap">
+                  <div class="chapter-progress-track" aria-hidden="true">
+                    <div id="chapter-3-progress-fill" class="chapter-progress-fill"></div>
+                  </div>
+                  <span id="chapter-3-exam-badge" class="chapter-exam-badge"></span>
+                </div>
+              </div>
+              <div class="chapter-footer">
+                <span class="chapter-meta-count" id="chapter-3-progress-label">7 دروس • 84 سؤالاً</span>
+                <span>الدخول للفصل ←</span>
+              </div>
+            </article>
+
+            <!-- Chapter 4: Active -->
+            <article id="chapter-4-card" class="chapter-card active-chapter" tabindex="0" role="button" aria-label="الدخول إلى الفصل الرابع: النسبة المئوية">
+              <div>
+                <div class="chapter-top">
+                  <span class="chapter-num-badge">الفصل الرابع</span>
+                  <span id="chapter-4-status" class="status-pill available">متاح الآن</span>
+                </div>
+                <h3 class="chapter-title">النسبة المئوية</h3>
+                <p class="chapter-desc">
+                  إيجاد النسب المئوية ذهنياً، التقدير، المعادلة المئوية، التغير المئوي، وتطبيقات الخصم والربح، مع اختبار شامل للفصل.
+                </p>
+                <div class="chapter-progress-wrap">
+                  <div class="chapter-progress-track" aria-hidden="true">
+                    <div id="chapter-4-progress-fill" class="chapter-progress-fill"></div>
+                  </div>
+                  <span id="chapter-4-exam-badge" class="chapter-exam-badge"></span>
+                </div>
+              </div>
+              <div class="chapter-footer">
+                <span class="chapter-meta-count" id="chapter-4-progress-label">5 دروس • 60 سؤالاً</span>
+                <span>الدخول للفصل ←</span>
+              </div>
+            </article>
+
+            <!-- Chapter 5: Active -->
+            <article id="chapter-5-card" class="chapter-card active-chapter" tabindex="0" role="button" aria-label="الدخول إلى الفصل الخامس: الهندسة والاستدلال المكاني">
+              <div>
+                <div class="chapter-top">
+                  <span class="chapter-num-badge">الفصل الخامس</span>
+                  <span id="chapter-5-status" class="status-pill available">متاح الآن</span>
+                </div>
+                <h3 class="chapter-title">الهندسة والاستدلال المكاني</h3>
+                <p class="chapter-desc">
+                  علاقات الزوايا والمستقيمات، المضلعات والزوايا، التطابق، التماثل، والتحويلات الهندسية، مع اختبار شامل للفصل.
+                </p>
+                <div class="chapter-progress-wrap">
+                  <div class="chapter-progress-track" aria-hidden="true">
+                    <div id="chapter-5-progress-fill" class="chapter-progress-fill"></div>
+                  </div>
+                  <span id="chapter-5-exam-badge" class="chapter-exam-badge"></span>
+                </div>
+              </div>
+              <div class="chapter-footer">
+                <span class="chapter-meta-count" id="chapter-5-progress-label">7 دروس • 84 سؤالاً</span>
+                <span>الدخول للفصل ←</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. CHAPTER SCREEN (DYNAMIC LESSONS) ==================== -->
+      <section id="chapter-screen" class="screen" aria-labelledby="chapter-heading">
+        <div class="chapter-header-bar">
+          <div class="breadcrumb-row">
+            <div class="breadcrumb-trail">
+              <span>الفصول الدراسية</span>
+              <span aria-hidden="true">/</span>
+              <strong id="chapter-breadcrumb-title">الفصل الأول: الجبر - الأعداد النسبية</strong>
+            </div>
+            <button id="back-to-home-btn" type="button" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+              <span>العودة للفصول</span>
+            </button>
+          </div>
+          <h2 id="chapter-heading" class="page-title" style="font-size: clamp(1.35rem, 2.8vw, 1.75rem);">
+            الفصل الأول: الجبر — الأعداد النسبية
+          </h2>
+          <p id="chapter-desc" class="page-desc">اختر أحد الدروس للتدريب المركّز، أو خُض اختبار الفصل الشامل لتقييم إتقانك لجميع الدروس معاً.</p>
+        </div>
+
+        <div class="section-body">
+          <!-- Inline student name prompt if not set yet -->
+          <form id="chapter-name-prompt" class="chapter-name-prompt" novalidate>
+            <p class="chapter-name-prompt-title">يرجى إدخال اسم الطالب أولاً لتسجيل درجتك والبدء بالاختبار:</p>
+            <div class="student-bar-controls">
+              <input
+                id="chapter-name-input"
+                type="text"
+                class="text-input"
+                placeholder="أدخل اسمك هنا..."
+                maxlength="60"
+              />
+              <button type="submit" class="btn btn-primary">متابعة للاختبار ←</button>
+            </div>
+            <p id="chapter-name-error" class="input-error" role="alert" aria-live="polite"></p>
+          </form>
+
+          <div class="section-heading-row">
+            <h3 id="chapter-lessons-heading" class="section-heading">دروس الفصل الأول</h3>
+            <span class="section-sub">كل درس يحتوي على 12 سؤالاً بترتيب عشوائي وتصحيح فوري</span>
+          </div>
+
+          <div id="lessons-grid" class="lessons-grid"></div>
+
+          <!-- Comprehensive Chapter Exam CTA -->
+          <div class="exam-banner">
+            <div class="exam-banner-info">
+              <div class="exam-banner-top-row">
+                <span id="exam-banner-kicker" class="exam-banner-kicker">★ التحدي الشامل للفصل الأول</span>
+                <span id="exam-best-badge" class="exam-best-badge"></span>
+              </div>
+              <h3 id="exam-banner-title" class="exam-banner-title">اختبار الفصل الأول الشامل</h3>
+              <p id="exam-banner-desc" class="exam-banner-desc">
+                يسحب 15 سؤالاً عشوائياً ومتوازناً من جميع الدروس مع تقرير أخطاء شامل.
+              </p>
+            </div>
+            <div class="exam-banner-btns">
+              <button id="comprehensive-exam-btn" type="button" class="btn btn-emerald">
+                <span id="comprehensive-exam-btn-label">اختبار الفصل الأول الشامل</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                </svg>
+              </button>
+              <button id="chapter-leaderboard-jump-btn" type="button" class="btn btn-outline-light">
+                <span aria-hidden="true">🏆</span>
+                <span>لوحة شرف الفصل</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Chapter Leaderboard Section (Top 10 by highest score, then fastest time) -->
+          <div id="chapter-leaderboard-section" class="chapter-lb-card">
+            <div class="chapter-lb-header">
+              <div>
+                <h3 id="chapter-lb-heading" class="chapter-lb-title">🏆 لوحة شرف الفصل الأول — أعلى 10 طلاب</h3>
+                <p class="chapter-lb-sub">الترتيب التلقائي حسب الدرجة الأعلى ثم وقت الحل الأسرع في الاختبار الشامل للفصل</p>
+              </div>
+              <span id="chapter-lb-backend-badge" class="lb-backend-pill">تخزين محلي (جاهز لـ Firebase)</span>
+            </div>
+            <div id="chapter-lb-body" class="lb-table-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. QUIZ SCREEN ==================== -->
+      <section id="quiz-screen" class="screen" aria-labelledby="question-prompt">
+        <div class="quiz-header">
+          <div class="quiz-top-row">
+            <div class="quiz-title-group">
+              <button id="quiz-back-chapter-btn" type="button" class="btn btn-ghost" title="العودة">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+                <span id="quiz-back-btn-label">الدروس</span>
+              </button>
+              <h2 id="quiz-active-title" class="quiz-active-title"></h2>
+            </div>
+            <div class="quiz-stats-inline">
+              <span id="quiz-timer-badge" class="stat-badge timer-badge" dir="ltr" aria-label="وقت الحل">⏱ 00:00</span>
+              <span id="live-score-badge" class="stat-badge score-badge">النقاط: 0</span>
+              <span id="question-counter" class="stat-badge">السؤال 1 من 12</span>
+            </div>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="تقدم الاختبار"
+            aria-valuemin="0"
+            aria-valuemax="12"
+            aria-valuenow="1"
+            id="progress-bar-container"
+          >
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="quiz-body">
+          <div class="question-meta">
+            <div class="question-badges-right">
+              <span id="question-type-badge" class="question-type-tag">اختيار من متعدد</span>
+              <span id="question-source-tag" class="question-source-tag"></span>
+            </div>
+            <span id="question-number-label" class="stat-badge">سؤال 1</span>
+          </div>
+
+          <h3 id="question-prompt" class="question-prompt"></h3>
+
+          <div id="options-container" class="options-grid" role="group" aria-label="خيارات الإجابة"></div>
+
+          <div id="feedback-box" class="feedback-box" role="status" aria-live="polite">
+            <div id="feedback-header" class="feedback-header"></div>
+            <p id="feedback-explanation" class="feedback-explanation"></p>
+          </div>
+
+          <div class="quiz-footer">
+            <span class="keyboard-hint" id="keyboard-hint">اختر إجابة واحدة للتحقق الفوري</span>
+            <button id="next-question-btn" type="button" class="btn btn-primary">
+              <span id="next-btn-label">السؤال التالي</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. RESULTS SCREEN ==================== -->
+      <section id="results-screen" class="screen" aria-labelledby="results-title">
+        <div class="results-hero">
+          <div class="results-intro">
+            <div class="results-badges-row">
+              <span id="results-quiz-badge" class="results-quiz-badge"></span>
+              <span id="results-level-badge" class="results-level-badge"></span>
+            </div>
+            <p id="results-student-greeting" class="results-greeting"></p>
+            <h2 id="results-title" class="results-title">اكتمل الاختبار!</h2>
+            <p id="results-message" class="results-message"></p>
+            <p id="retry-mode-note" class="retry-mode-note">
+              ملاحظة: جلسة «إعادة حل الأخطاء» للتدريب المركّز ولا تغيّر أفضل درجة مسجلة للاختبار الكامل.
+            </p>
+          </div>
+
+          <div class="score-ring-wrap" aria-label="النسبة المئوية للدرجة">
+            <svg class="score-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="score-ring-bg" cx="60" cy="60" r="54"></circle>
+              <circle id="score-ring-progress" class="score-ring-progress" cx="60" cy="60" r="54"></circle>
+            </svg>
+            <div class="score-ring-center">
+              <span id="score-percent" class="score-percent">0%</span>
+              <span id="score-fraction-label" class="score-fraction-label">0 / 12</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-metrics results-metrics-4">
+          <div class="metric-card">
+            <div id="metric-total" class="metric-value" dir="ltr">0 / 12</div>
+            <div class="metric-label">الدرجة النهائية</div>
+          </div>
+          <div class="metric-card">
+            <div id="metric-correct" class="metric-value ok">0</div>
+            <div class="metric-label">إجابات صحيحة</div>
+          </div>
+          <div class="metric-card">
+            <div id="metric-wrong" class="metric-value err">0</div>
+            <div class="metric-label">إجابات خاطئة</div>
+          </div>
+          <div class="metric-card">
+            <div id="metric-duration" class="metric-value time" dir="ltr">00:00</div>
+            <div class="metric-label">وقت الحل</div>
+          </div>
+        </div>
+
+        <!-- Per-Chapter Performance Breakdown (Final Comprehensive Exam Only) -->
+        <div id="chapter-analytics-section" class="chapter-analytics-section">
+          <div class="analytics-header">
+            <h3 class="review-heading">📊 تحليل أدائك في الفصول الخمسة</h3>
+            <span class="section-sub">5 أسئلة لكل فصل لتحديد نقاط القوة والفصل الذي يحتاج لمراجعة</span>
+          </div>
+          <div id="analytics-insights" class="analytics-insights"></div>
+          <div id="chapter-analytics-grid" class="chapter-analytics-grid"></div>
+        </div>
+
+        <!-- Register Score in Competitive Leaderboard (Chapter Exam & Final Exam) -->
+        <div id="leaderboard-submit-card" class="lb-submit-section">
+          <div class="lb-submit-box">
+            <div class="lb-submit-head">
+              <h3 id="lb-submit-heading" class="lb-submit-title">🏆 سجّل نتيجتك في لوحة الشرف</h3>
+              <span id="lb-submit-backend-note" class="lb-backend-pill">تخزين محلي (جاهز لـ Firebase)</span>
+            </div>
+            <p class="lb-submit-desc">أدخل اسمك أو اسمك المستعار لحفظ درجتك ووقت حلك ضمن قائمة أعلى 10 طلاب:</p>
+            <form id="leaderboard-submit-form" class="lb-submit-form" novalidate>
+              <input
+                id="lb-nickname-input"
+                type="text"
+                class="text-input"
+                placeholder="اكتب اسمك أو اسمك المستعار..."
+                maxlength="48"
+              />
+              <button id="lb-submit-btn" type="submit" class="btn btn-gold">
+                <span>حفظ النتيجة في لوحة الشرف</span>
+              </button>
+              <button id="lb-view-board-btn" type="button" class="btn btn-secondary">
+                <span id="lb-view-board-label">عرض لوحة الشرف</span>
+              </button>
+            </form>
+            <p id="lb-submit-status" class="lb-submit-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="review-section">
+          <div class="review-header">
+            <h3 id="review-heading" class="review-heading">مراجعة الأسئلة التي أخطأت فيها</h3>
+            <button id="toggle-review-mode" type="button" class="review-filter-btn">عرض جميع الأسئلة</button>
+          </div>
+
+          <div id="perfect-banner" class="perfect-banner" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="perfect-banner-text">ما شاء الله! لم ترتكب أي أخطاء — جميع إجاباتك صحيحة بالكامل.</span>
+          </div>
+
+          <div id="review-table-wrap" class="review-table-wrap">
+            <table class="review-table">
+              <thead>
+                <tr>
+                  <th style="width: 46%;">السؤال وتفسير الحل</th>
+                  <th style="width: 27%;">إجابتك</th>
+                  <th style="width: 27%;">الإجابة الصحيحة</th>
+                </tr>
+              </thead>
+              <tbody id="review-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="results-actions">
+            <button id="get-certificate-btn" type="button" class="btn btn-certificate btn-hidden">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+              </svg>
+              <span>احصل على شهادتك</span>
+            </button>
+            <button id="retry-wrong-btn" type="button" class="btn btn-amber btn-hidden">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+              </svg>
+              <span id="retry-wrong-label">إعادة حل الأسئلة الخاطئة فقط</span>
+            </button>
+            <button id="share-result-btn" type="button" class="btn btn-share">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+              </svg>
+              <span id="share-result-label">مشاركة النتيجة</span>
+            </button>
+            <button id="restart-quiz-btn" type="button" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
+              <span id="restart-quiz-label">إعادة الاختبار</span>
+            </button>
+            <button id="results-to-chapter-btn" type="button" class="btn btn-secondary">
+              <span id="results-to-chapter-label">العودة لدروس الفصل الأول</span>
+            </button>
+            <button id="results-to-home-btn" type="button" class="btn btn-ghost">
+              <span>الشاشة الرئيسية</span>
+            </button>
+          </div>
+
+          <div id="share-feedback-toast" class="share-feedback-toast" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. GLOBAL CHAMPIONS LEADERBOARD SCREEN ==================== -->
+      <section id="leaderboard-screen" class="screen" aria-labelledby="global-lb-heading">
+        <div class="chapter-header-bar lb-hero-bar">
+          <div class="breadcrumb-row">
+            <div class="breadcrumb-trail">
+              <span>الشاشة الرئيسية</span>
+              <span aria-hidden="true">/</span>
+              <strong>داش بورد الأقوى (التصنيف العام)</strong>
+            </div>
+            <button id="lb-back-home-btn" type="button" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+              <span>العودة للرئيسية</span>
+            </button>
+          </div>
+          <div class="lb-hero-row">
+            <div>
+              <h2 id="global-lb-heading" class="page-title" style="font-size: clamp(1.35rem, 2.8vw, 1.8rem);">
+                🏆 داش بورد الأقوى (التصنيف العام)
+              </h2>
+              <p id="global-lb-subtitle" class="page-desc">
+                أقوى 10 طلاب في الاختبار الشامل النهائي (الفصول 1 إلى 5) مرتّبين حسب الدرجة الأعلى ثم وقت الحل الأسرع، مع ألقابهم ومستوياتهم.
+              </p>
+            </div>
+            <div class="lb-hero-meta">
+              <span id="global-lb-backend-badge" class="lb-backend-pill">تخزين محلي (جاهز لـ Firebase)</span>
+              <button id="lb-start-final-exam-btn" type="button" class="btn btn-gold">
+                <span>خُض الاختبار الشامل النهائي ←</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div id="lb-board-tabs" class="lb-tabs" role="tablist" aria-label="اختر لوحة الشرف">
+            <button type="button" class="lb-tab active" data-board-id="final-comprehensive" role="tab" aria-selected="true">🏆 التصنيف العام (الاختبار النهائي)</button>
+            <button type="button" class="lb-tab" data-board-id="chapter-1-exam" role="tab" aria-selected="false">الفصل الأول</button>
+            <button type="button" class="lb-tab" data-board-id="chapter-2-exam" role="tab" aria-selected="false">الفصل الثاني</button>
+            <button type="button" class="lb-tab" data-board-id="chapter-3-exam" role="tab" aria-selected="false">الفصل الثالث</button>
+            <button type="button" class="lb-tab" data-board-id="chapter-4-exam" role="tab" aria-selected="false">الفصل الرابع</button>
+            <button type="button" class="lb-tab" data-board-id="chapter-5-exam" role="tab" aria-selected="false">الفصل الخامس</button>
+          </div>
+
+          <div id="global-lb-podium" class="lb-podium"></div>
+          <div id="global-lb-list" class="lb-table-wrap"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    منصة الاختبارات التفاعلية في الرياضيات • الصف الثاني المتوسط • المنهج التفاعلي الشامل (5 فصول • 34 درساً)
+  </footer>
+
+  <!-- ==================== CERTIFICATE MODAL ==================== -->
+  <div id="certificate-modal" class="cert-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cert-modal-heading" aria-hidden="true">
+    <div class="cert-modal-dialog">
+      <div class="cert-modal-header">
+        <div class="cert-modal-title-wrap">
+          <span class="cert-modal-icon" aria-hidden="true">★</span>
+          <div>
+            <h2 id="cert-modal-heading" class="cert-modal-heading">شهادة إتمام وإنجاز</h2>
+            <p class="cert-modal-sub">منصة الرياضيات التفاعلية — الصف الثاني المتوسط</p>
+          </div>
+        </div>
+        <button id="cert-modal-close-btn" type="button" class="cert-close-btn" aria-label="إغلاق نافذة الشهادة">✕</button>
+      </div>
+
+      <!-- Step 1: Student Name & Optional Class Form -->
+      <div id="cert-form-step" class="cert-step active">
+        <form id="cert-details-form" class="cert-form" novalidate>
+          <p class="cert-form-intro">
+            أدخل اسمك الكامل كما ترغب أن يظهر رسمياً على شهادة الإتمام، ويمكنك إضافة صفك أو فصلك اختيارياً.
+          </p>
+
+          <div class="cert-field">
+            <label for="cert-name-input">الاسم الكامل للطالب / الطالبة <span class="cert-required">*</span></label>
+            <input
+              id="cert-name-input"
+              type="text"
+              class="text-input"
+              placeholder="مثال: عبدالله محمد العتيبي"
+              autocomplete="name"
+              maxlength="60"
+            />
+          </div>
+
+          <div class="cert-field">
+            <label for="cert-class-input">الصف / الفصل الدراسي <span class="cert-optional">(اختياري)</span></label>
+            <input
+              id="cert-class-input"
+              type="text"
+              class="text-input"
+              placeholder="مثال: الثاني المتوسط / أ"
+              maxlength="40"
+            />
+          </div>
+
+          <p id="cert-form-error" class="input-error" role="alert" aria-live="polite"></p>
+
+          <div class="cert-form-actions">
+            <button id="cert-generate-btn" type="submit" class="btn btn-certificate">
+              <span>إنشاء الشهادة</span>
+            </button>
+            <button id="cert-cancel-btn" type="button" class="btn btn-ghost">إلغاء</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step 2: Live Rendered Certificate Preview + Download & Print Buttons -->
+      <div id="cert-preview-step" class="cert-step">
+        <div class="cert-preview-toolbar">
+          <span class="cert-ready-badge">✓ شهادتك جاهزة للتحميل والطباعة</span>
+          <button id="cert-edit-info-btn" type="button" class="cert-edit-link">تعديل الاسم / الصف</button>
+        </div>
+
+        <div class="cert-canvas-wrap">
+          <canvas
+            id="certificate-canvas"
+            width="1600"
+            height="1130"
+            aria-label="معاينة شهادة إتمام الطالب في الرياضيات"
+          ></canvas>
+        </div>
+
+        <div class="cert-preview-actions">
+          <button id="cert-download-png-btn" type="button" class="btn btn-emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>تحميل الشهادة كصورة</span>
+          </button>
+          <button id="cert-print-pdf-btn" type="button" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+            </svg>
+            <span>طباعة / حفظ كـ PDF</span>
+          </button>
+        </div>
+
+        <div id="cert-action-toast" class="share-feedback-toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Print-Only Vector Certificate Sheet (@media print) -->
+  <section id="print-certificate-sheet" class="print-certificate-sheet" aria-hidden="true"></section>
+
+  <!-- Static client-side scripts (works on Vercel, GitHub Pages, or directly offline) -->
+  <script src="js/math-helpers.js" defer></script>
+  <script src="js/questions-data.js" defer></script>
+  <script src="js/leaderboard.js" defer></script>
+  <script src="js/certificate.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
